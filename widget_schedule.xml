@@ -1,9 +1,11 @@
+
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:padding="16dp"
     android:background="@drawable/widget_bg">
+
     <TextView
         android:id="@+id/widget_title"
         android:layout_width="match_parent"
@@ -12,6 +14,7 @@
         android:textColor="#B9B5FF"
         android:textSize="11sp"
         android:textStyle="bold" />
+
     <TextView
         android:id="@+id/widget_current"
         android:layout_width="match_parent"
@@ -21,7 +24,8 @@
         android:textColor="#FFFFFF"
         android:textSize="15sp"
         android:textStyle="bold"
-        android:maxLines="2" />
+        android:maxLines="4" />
+
     <TextView
         android:id="@+id/widget_next"
         android:layout_width="match_parent"
@@ -30,4 +34,5 @@
         android:textColor="#C5C3D7"
         android:textSize="12sp"
         android:maxLines="2" />
+
 </LinearLayout>
