@@ -34,6 +34,11 @@ jobs:
           mkdir -p project
           unzip -o CART3R-SCHEDULE-3-project.zip -d project
           cp -a project/. .
+
+      - name: Обновление AndroidManifest
+        run: |
+          cp AndroidManifest.xml app/src/main/AndroidManifest.xml
+
       - name: Обновление XML виджета
         run: |
           mkdir -p app/src/main/res/layout
@@ -50,6 +55,7 @@ jobs:
           test -f settings.gradle.kts
           test -f app/build.gradle.kts
           test -f app/src/main/AndroidManifest.xml
+          grep -q 'BIND_APPWIDGET' app/src/main/AndroidManifest.xml
 
       - name: Сборка APK
         run: gradle --no-daemon assembleDebug
