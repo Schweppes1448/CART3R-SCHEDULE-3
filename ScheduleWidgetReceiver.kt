@@ -41,8 +41,7 @@ class ScheduleWidgetReceiver : AppWidgetProvider() {
             )
 
             val date = LocalDate.now()
-            val time = LocalTime.now()
-            val now = time.hour * 60 + time.minute
+            val now = LocalTime.now().hour * 60 + LocalTime.now().minute
 
             val dateLabel = date.format(
                 DateTimeFormatter.ofPattern("dd.MM")
@@ -54,10 +53,12 @@ class ScheduleWidgetReceiver : AppWidgetProvider() {
 
             val weekday = dayNames[date.dayOfWeek.value - 1]
 
+            val scheduleDates = listOf(3, 4, 5, 7, 8, 9, 10)
+
             val isScheduleDate =
                 date.year == 2026 &&
                 date.monthValue == 12 &&
-                date.dayOfMonth in listOf(3, 4, 5, 7, 8, 9, 10)
+                date.dayOfMonth in scheduleDates
 
             val lessons = if (isScheduleDate) {
                 ScheduleStore.load(context)
@@ -70,10 +71,7 @@ class ScheduleWidgetReceiver : AppWidgetProvider() {
             val current = lessons.firstOrNull {
                 val start = it.startMinutes()
                 val end = it.endMinutes()
-
-                start != null &&
-                end != null &&
-                now in start until end
+                start != null && end != null && now in start until end
             }
 
             val next = lessons.firstOrNull {
@@ -82,42 +80,43 @@ class ScheduleWidgetReceiver : AppWidgetProvider() {
 
             val currentText = when {
                 !isScheduleDate ->
-                    "Расписание на $dateLabel отсутствует"
+                    "Расписание на сегодня отсутствует"
 
                 current != null ->
-                    "СЕЙЧАС\n${current.name}\n" +
-                    "${current.start}–${current.end}\n" +
-                    "Аудитория: ${current.room}\n" +
-                    "Преподаватель: ${current.teacher}"
+                    "СЕЙЧАС: ИДЁТ ПАРА\n${current.name}"
 
                 next != null ->
                     "СЕЙЧАС: ПЕРЕРЫВ"
 
                 lessons.isEmpty() ->
-                    "На сегодня занятий нет"
+                    "Сегодня занятий нет"
 
                 else ->
-                    "Занятия на сегодня закончились"
+                    "Все занятия на сегодня закончились"
             }
 
             val nextText = when {
                 !isScheduleDate ->
-                    "Нет занятий на эту дату"
+                    "Расписание на эту дату отсутствует"
 
                 next != null ->
-                    "СЛЕДУЮЩАЯ ПАРА\n" +
-                    "${next.name}\n" +
-                    "${next.start}–${next.end}\n" +
-                    "Аудитория: ${next.room}\n" +
-                    "Преподаватель: ${next.teacher}"
+                    "${next.name}\n\n" +
+                    "ВРЕМЯ\n${next.start} — ${next.end}\n\n" +
+                    "АУДИТОРИЯ\n${next.room}\n\n" +
+                    "ПРЕПОДАВАТЕЛЬ\n${next.teacher}"
 
                 else ->
                     "Следующих пар нет"
             }
 
             views.setTextViewText(
+                R.id.widget_date,
+                "$dateLabel • $weekday"
+            )
+
+            views.setTextViewText(
                 R.id.widget_current,
-                "$dateLabel • $weekday\n$currentText"
+                currentText
             )
 
             views.setTextViewText(
