@@ -34,6 +34,10 @@ jobs:
           mkdir -p project
           unzip -o CART3R-SCHEDULE-3-project.zip -d project
           cp -a project/. .
+      - name: Обновление XML виджета
+        run: |
+          mkdir -p app/src/main/res/layout
+          cp widget_schedule.xml app/src/main/res/layout/widget_schedule.xml
 
       - name: Обновление Kotlin-файлов
         run: |
