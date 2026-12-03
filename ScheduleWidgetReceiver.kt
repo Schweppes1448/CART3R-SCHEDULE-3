@@ -41,7 +41,8 @@ class ScheduleWidgetReceiver : AppWidgetProvider() {
             )
 
             val date = LocalDate.now()
-            val now = LocalTime.now().hour * 60 + LocalTime.now().minute
+            val time = LocalTime.now()
+            val now = time.hour * 60 + time.minute
 
             val dateLabel = date.format(
                 DateTimeFormatter.ofPattern("dd.MM")
@@ -84,10 +85,13 @@ class ScheduleWidgetReceiver : AppWidgetProvider() {
                     "Расписание на $dateLabel отсутствует"
 
                 current != null ->
-                    "Сейчас: ${current.name}\n${current.start}–${current.end} • ауд. ${current.room}"
+                    "СЕЙЧАС\n${current.name}\n" +
+                    "${current.start}–${current.end}\n" +
+                    "Аудитория: ${current.room}\n" +
+                    "Преподаватель: ${current.teacher}"
 
                 next != null ->
-                    "Сейчас перерыв"
+                    "СЕЙЧАС: ПЕРЕРЫВ"
 
                 lessons.isEmpty() ->
                     "На сегодня занятий нет"
@@ -101,7 +105,11 @@ class ScheduleWidgetReceiver : AppWidgetProvider() {
                     "Нет занятий на эту дату"
 
                 next != null ->
-                    "Далее: ${next.start} • ${next.name}"
+                    "СЛЕДУЮЩАЯ ПАРА\n" +
+                    "${next.name}\n" +
+                    "${next.start}–${next.end}\n" +
+                    "Аудитория: ${next.room}\n" +
+                    "Преподаватель: ${next.teacher}"
 
                 else ->
                     "Следующих пар нет"
@@ -109,7 +117,7 @@ class ScheduleWidgetReceiver : AppWidgetProvider() {
 
             views.setTextViewText(
                 R.id.widget_current,
-                "$dateLabel $weekday\n$currentText"
+                "$dateLabel • $weekday\n$currentText"
             )
 
             views.setTextViewText(
