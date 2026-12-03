@@ -1,5 +1,5 @@
 
-name: CART3R SCHEDULE 3.0 — Сборка APK
+name: CART3R SCHEDULE 3.1 — Сборка APK
 
 on:
   workflow_dispatch:
@@ -35,6 +35,12 @@ jobs:
           unzip -o CART3R-SCHEDULE-3-project.zip -d project
           cp -a project/. .
 
+      - name: Обновление Kotlin-файлов
+        run: |
+          find app/src/main/java -name MainActivity.kt -exec cp MainActivity.kt {} \;
+          find app/src/main/java -name ScheduleStore.kt -exec cp ScheduleStore.kt {} \;
+          find app/src/main/java -name ScheduleWidgetReceiver.kt -exec cp ScheduleWidgetReceiver.kt {} \;
+
       - name: Проверка структуры
         run: |
           test -f settings.gradle.kts
@@ -47,7 +53,7 @@ jobs:
       - name: Сохранение APK
         uses: actions/upload-artifact@v4
         with:
-          name: CART3R-SCHEDULE-3-APK
+          name: CART3R-SCHEDULE-3.1-APK
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
