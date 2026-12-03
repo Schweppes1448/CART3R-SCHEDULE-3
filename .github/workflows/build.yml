@@ -55,7 +55,7 @@ jobs:
           test -f settings.gradle.kts
           test -f app/build.gradle.kts
           test -f app/src/main/AndroidManifest.xml
-          grep -q 'BIND_APPWIDGET' app/src/main/AndroidManifest.xml
+          grep -q 'android.appwidget.action.APPWIDGET_UPDATE' app/src/main/AndroidManifest.xml
 
       - name: Сборка APK
         run: gradle --no-daemon assembleDebug
